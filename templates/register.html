@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+
+{% block content %}
+<style>
+  .auth-wrap {
+    min-height: calc(100vh - 120px);
+    display: grid;
+    place-items: center;
+    padding: 2rem 0;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 780px;
+    border: 0;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 1.25rem 3rem rgba(0,0,0,.12);
+  }
+  .auth-hero {
+    background: radial-gradient(1200px 500px at 10% 0%, rgba(25,135,84,.30), transparent 60%),
+                radial-gradient(900px 400px at 90% 20%, rgba(13,110,253,.25), transparent 55%),
+                linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,0));
+  }
+</style>
+
+<div class="container auth-wrap">
+  <div class="card auth-card">
+
+    <div class="p-4 p-md-5 auth-hero">
+      <h2 class="mb-1">Create your account</h2>
+      <p class="text-muted mb-0">Join the gallery — save your profile and add artworks.</p>
+    </div>
+
+    <div class="p-4 p-md-5">
+
+      {% for errors in form.errors.values() %}
+        <div class="alert alert-danger">
+          {% for error in errors %}{{ error }}<br>{% endfor %}
+        </div>
+      {% endfor %}
+
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="form-floating">
+              {{ form.email(class="form-control", placeholder="Email") }}
+              <label>{{ form.email.label.text }}</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              {{ form.username(class="form-control", placeholder="Username") }}
+              <label>{{ form.username.label.text }}</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              {{ form.phone(class="form-control", placeholder="Phone") }}
+              <label>{{ form.phone.label.text }}</label>
+            </div>
+            <div class="form-text">Optional, but helpful for account recovery.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label mb-1">{{ form.gender.label.text }}</label>
+            <div class="d-flex gap-3 flex-wrap">
+              {% for sub in form.gender %}
+                <div class="form-check">
+                  {{ sub(class="form-check-input") }}
+                  <label class="form-check-label">{{ sub.label.text }}</label>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              {{ form.country(class="form-select") }}
+              <label>{{ form.country.label.text }}</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              {{ form.birthdate(class="form-control", placeholder="Birthdate") }}
+              <label>{{ form.birthdate.label.text }}</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              {{ form.password(class="form-control", placeholder="Password") }}
+              <label>{{ form.password.label.text }}</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              {{ form.confirm_password(class="form-control", placeholder="Confirm password") }}
+              <label>{{ form.confirm_password.label.text }}</label>
+            </div>
+          </div>
+
+          <div class="col-12 mt-2">
+            <button class="btn btn-success w-100 py-2" type="submit">
+              {{ form.submit.label.text }}
+            </button>
+          </div>
+
+          <div class="col-12 text-center">
+            <a class="small text-decoration-none" href="{{ url_for('login') }}">Already have an account? Log in</a>
+            <div class="mt-2">
+              <a class="text-muted small text-decoration-none" href="{{ url_for('home') }}">Back to home</a>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

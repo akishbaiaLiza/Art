@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+
+{% block content %}
+<style>
+  .auth-wrap {
+    min-height: calc(100vh - 120px);
+    display: grid;
+    place-items: center;
+    padding: 2rem 0;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 520px;
+    border: 0;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 1.25rem 3rem rgba(0,0,0,.12);
+  }
+  .auth-hero {
+    background: radial-gradient(1200px 500px at 10% 0%, rgba(13,110,253,.35), transparent 60%),
+                radial-gradient(900px 400px at 90% 20%, rgba(111,66,193,.25), transparent 55%),
+                linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,0));
+  }
+</style>
+
+<div class="container auth-wrap">
+  <div class="card auth-card">
+    <div class="p-4 p-md-5 auth-hero">
+      <h2 class="mb-1">Welcome back</h2>
+    </div>
+
+    <div class="p-4 p-md-5">
+
+      {% for errors in form.errors.values() %}
+        <div class="alert alert-danger">
+          {% for error in errors %}{{ error }}<br>{% endfor %}
+        </div>
+      {% endfor %}
+
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="form-floating mb-3">
+          {{ form.email_or_username(class="form-control", placeholder="Email or Username") }}
+          <label>{{ form.email_or_username.label.text }}</label>
+        </div>
+
+        <div class="form-floating mb-3">
+          {{ form.password(class="form-control", placeholder="Password") }}
+          <label>{{ form.password.label.text }}</label>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div class="form-check">
+            {{ form.remember(class="form-check-input") }}
+            <label class="form-check-label">{{ form.remember.label.text }}</label>
+          </div>
+          <a class="small text-decoration-none" href="{{ url_for('register') }}">Create account</a>
+        </div>
+
+        <button class="btn btn-primary w-100 py-2" type="submit">
+          {{ form.submit.label.text }}
+        </button>
+
+        <div class="text-center mt-3">
+          <a class="text-muted small text-decoration-none" href="{{ url_for('home') }}">Back to home</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

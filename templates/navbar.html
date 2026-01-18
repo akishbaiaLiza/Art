@@ -1,0 +1,82 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">Art&Artists</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'art_movements' %}active{% endif %}" href="{{ url_for('art_movements') }}">Art movemets</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'artists' %}active{% endif %}" href="{{ url_for('artists') }}">Artists</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">Contact</a>
+        </li>
+
+        {% if current_user.is_authenticated and (current_user.is_admin or current_user.can_add_artwork) %}
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'add_artwork' %}active{% endif %}" href="{{ url_for('add_artwork') }}">
+              Add artwork
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="accountMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Account
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountMenu">
+            {% if current_user.is_authenticated %}
+              <li class="px-3 py-2">
+                <div class="small text-muted">Signed in as</div>
+                <div class="fw-semibold d-flex align-items-center gap-2">
+                  {{ current_user.username }}
+                  {% if current_user.is_admin %}
+                    <span class="badge bg-warning text-dark">Admin</span>
+                  {% endif %}
+                </div>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+
+              <li><a class="dropdown-item" href="{{ url_for('account') }}">Profile</a></li>
+
+              {% if current_user.is_admin %}
+                <li><a class="dropdown-item" href="{{ url_for('admin_dashboard') }}">Admin dashboard</a></li>
+              {% endif %}
+
+              <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}">Sign out</a></li>
+            {% else %}
+              <li><a class="dropdown-item" href="{{ url_for('login') }}">Log in</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('register') }}">Sign up</a></li>
+            {% endif %}
+          </ul>
+        </li>
+
+        <li class="nav-item ms-lg-3">
+          <a href="https://tbcbank.ge/ka/tbc-education" target="_blank" rel="noopener">
+            <img src="{{ url_for('static', filename='images/თიბისი.png') }}" alt="Logo"
+                 style="height: 35px; width: auto; border-radius: 4px;">
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

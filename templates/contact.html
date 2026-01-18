@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<style>
+  .contact-hero {
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(1200px 500px at 10% 0%, rgba(13,110,253,.18), transparent 60%),
+      radial-gradient(900px 400px at 90% 20%, rgba(111,66,193,.16), transparent 55%),
+      linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,0));
+  }
+  .icon-pill{
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(0,0,0,.04);
+    border: 1px solid rgba(0,0,0,.08);
+    font-size: 1.1rem;
+  }
+  .hint {
+    font-size: .9rem;
+    color: rgba(0,0,0,.62);
+  }
+</style>
+
+<div class="container py-4" style="max-width: 900px;">
+
+  <!-- Hero -->
+  <div class="p-4 p-md-5 contact-hero mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+      <div>
+        <h2 class="mb-1">Contact</h2>
+        <p class="text-muted mb-0">
+          If you have any questions, feedback, or collaboration ideas, feel free to reach out.
+        </p>
+      </div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('home') }}">Back to gallery</a>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <div class="card border-0 shadow-sm" style="border-radius: 1.25rem;">
+    <div class="card-body p-4 p-md-5">
+      <div class="row g-4">
+
+        <!-- Email -->
+        <div class="col-12">
+          <div class="d-flex align-items-start gap-3">
+            <div class="icon-pill">✉️</div>
+            <div>
+              <div class="fw-semibold">Email</div>
+              <div class="hint mb-2"><b> Art&Artists@gmail.com</b></div>
+
+            </div>
+          </div>
+        </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

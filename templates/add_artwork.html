@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Add Artwork{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width: 900px;">
+  <div class="d-flex align-items-end justify-content-between mb-3">
+    <div>
+      <h2 class="mb-1">Add Artwork</h2>
+      <p class="text-muted mb-0">Fill the details and upload an image.</p>
+    </div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('home') }}">Back</a>
+  </div>
+
+  <form method="POST" enctype="multipart/form-data" class="card shadow-sm border-0 p-4">
+    {{ form.hidden_tag() }}
+
+    {% if form.errors %}
+      <div class="alert alert-danger">
+        Please fix the errors below.
+      </div>
+    {% endif %}
+
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label">{{ form.img.label }}</label>
+        {{ form.img(class="form-control") }}
+        {% for e in form.img.errors %}
+          <div class="text-danger small mt-1">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">{{ form.title.label }}</label>
+        {{ form.title(class="form-control", placeholder="e.g. The Starry Night") }}
+        {% for e in form.title.errors %}
+          <div class="text-danger small mt-1">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">{{ form.creation_year.label }}</label>
+        {{ form.creation_year(class="form-control", placeholder="e.g. 1889") }}
+        {% for e in form.creation_year.errors %}
+          <div class="text-danger small mt-1">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">{{ form.artist.label }}</label>
+        {{ form.artist(class="form-control", placeholder="e.g. Vincent van Gogh") }}
+        {% for e in form.artist.errors %}
+          <div class="text-danger small mt-1">{{ e }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">{{ form.medium.label }}</label>
+        {{ form.medium(class="form-select") }}
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">{{ form.technique.label }}</label>
+        {{ form.technique(class="form-control", placeholder="e.g. Oil on canvas") }}
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">{{ form.dimensions.label }}</label>
+        {{ form.dimensions(class="form-control", placeholder="e.g. 73 × 92 cm") }}
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">{{ form.location.label }}</label>
+        {{ form.location(class="form-control", placeholder="e.g. Louvre, Paris") }}
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">{{ form.tags.label }}</label>
+        {{ form.tags(class="form-control", placeholder="e.g. renaissance, myth, nature") }}
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">{{ form.status.label }}</label>
+        {{ form.status(class="form-select") }}
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">{{ form.price_usd.label }}</label>
+        {{ form.price_usd(class="form-control", placeholder="e.g. 2500") }}
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">{{ form.description.label }}</label>
+        {{ form.description(class="form-control", rows="4", placeholder="Short story, context, meaning...") }}
+      </div>
+
+      <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+        <button class="btn btn-primary" type="submit">{{ form.submit.label.text }}</button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+

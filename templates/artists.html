@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+{% block title %}Artists{% endblock %}
+
+{% block content %}
+
+<style>
+  .hero {
+    border-radius: 1.25rem;
+    background: radial-gradient(1200px 500px at 10% 0%, rgba(13,110,253,.18), transparent 60%),
+                radial-gradient(900px 400px at 90% 20%, rgba(111,66,193,.14), transparent 55%),
+                linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,0));
+  }
+
+  .artist-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+  .artist-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .75rem 2rem rgba(0,0,0,.12) !important;
+  }
+
+  .artist-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .meta-label {
+    font-size: .78rem;
+    color: rgba(0,0,0,.55);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: .15rem;
+  }
+  .meta-value {
+    font-weight: 600;
+    margin-bottom: .75rem;
+  }
+
+  .work-pill {
+    display: inline-block;
+    padding: .25rem .55rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    border: 1px solid rgba(0,0,0,.12);
+    background: rgba(0,0,0,.02);
+    margin: .2rem .25rem 0 0;
+  }
+</style>
+
+<div class="container py-4">
+
+
+  <div class="p-4 p-md-5 hero mb-4">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+      <div>
+        <h2 class="mb-1">Artists</h2>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 artist-card">
+        <div class="ratio ratio-4x3 bg-light">
+          <img
+            src="{{ url_for('static', filename='images/artists/frida_kahlo.jpg') }}"
+            class="artist-img"
+            alt="Frida Kahlo"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.innerHTML = '<div class=&quot;d-flex h-100 align-items-center justify-content-center text-muted&quot;><div class=&quot;text-center px-3&quot;><div class=&quot;fw-semibold&quot;>Image not added yet</div><div class=&quot;small&quot;>static/images/artists/frida_kahlo.jpg</div></div></div>';">
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <h5 class="mb-1">Frida Kahlo</h5>
+            <span class="badge text-bg-dark">Mexico</span>
+          </div>
+          <div class="small text-muted mb-3">Movement: Surrealism (often associated), Magical Realism</div>
+
+          <div class="meta-label">Famous works</div>
+          <div class="mb-3">
+            <span class="work-pill">The Two Fridas</span>
+            <span class="work-pill">Self-Portrait with Thorn Necklace and Hummingbird</span>
+            <span class="work-pill">The Broken Column</span>
+            <span class="work-pill">Henry Ford Hospital</span>
+          </div>
+
+          <div class="meta-label">About</div>
+          <div class="text-muted small" style="line-height:1.5;">
+            Known for powerful self-portraits exploring identity, pain, symbolism, and Mexican culture.
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 artist-card">
+        <div class="ratio ratio-4x3 bg-light">
+          <img
+            src="{{ url_for('static', filename='images/artists/david_kakabadze.jpg') }}"
+            class="artist-img"
+            alt="David Kakabadze"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.innerHTML = '<div class=&quot;d-flex h-100 align-items-center justify-content-center text-muted&quot;><div class=&quot;text-center px-3&quot;><div class=&quot;fw-semibold&quot;>Image not added yet</div><div class=&quot;small&quot;>static/images/artists/david_kakabadze.jpg</div></div></div>';">
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <h5 class="mb-1">David Kakabadze</h5>
+            <span class="badge text-bg-dark">Georgia</span>
+          </div>
+          <div class="small text-muted mb-3">Movement: Georgian Modernism, Avant-garde</div>
+
+          <div class="meta-label">Famous works</div>
+          <div class="mb-3">
+            <span class="work-pill">Imereti Landscapes (series)</span>
+            <span class="work-pill">Abstract / Constructivist compositions</span>
+            <span class="work-pill">Georgian modernist portraits & studies</span>
+          </div>
+
+          <div class="meta-label">About</div>
+          <div class="text-muted small" style="line-height:1.5;">
+            A founder of modern Georgian art, blending local themes with European modernist experimentation.
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 artist-card">
+        <div class="ratio ratio-4x3 bg-light">
+          <img
+            src="{{ url_for('static', filename='images/artists/raphael.jpg') }}"
+            class="artist-img"
+            alt="Raphael"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.innerHTML = '<div class=&quot;d-flex h-100 align-items-center justify-content-center text-muted&quot;><div class=&quot;text-center px-3&quot;><div class=&quot;fw-semibold&quot;>Image not added yet</div><div class=&quot;small&quot;>static/images/artists/raphael.jpg</div></div></div>';">
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <h5 class="mb-1">Raphael</h5>
+            <span class="badge text-bg-dark">Italy</span>
+          </div>
+          <div class="small text-muted mb-3">Movement: High Renaissance</div>
+
+          <div class="meta-label">Famous works</div>
+          <div class="mb-3">
+            <span class="work-pill">The School of Athens</span>
+            <span class="work-pill">Sistine Madonna</span>
+            <span class="work-pill">The Transfiguration</span>
+            <span class="work-pill">Madonna of the Goldfinch</span>
+          </div>
+
+          <div class="meta-label">About</div>
+          <div class="text-muted small" style="line-height:1.5;">
+            Celebrated for balanced compositions, clarity, and graceful human figures in Renaissance art.
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 artist-card">
+        <div class="ratio ratio-4x3 bg-light">
+          <img
+            src="{{ url_for('static', filename='images/artists/rene_magritte.jpg') }}"
+            class="artist-img"
+            alt="René Magritte"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.innerHTML = '<div class=&quot;d-flex h-100 align-items-center justify-content-center text-muted&quot;><div class=&quot;text-center px-3&quot;><div class=&quot;fw-semibold&quot;>Image not added yet</div><div class=&quot;small&quot;>static/images/artists/rene_magritte.jpg</div></div></div>';">
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <h5 class="mb-1">René Magritte</h5>
+            <span class="badge text-bg-dark">Belgium</span>
+          </div>
+          <div class="small text-muted mb-3">Movement: Surrealism</div>
+
+          <div class="meta-label">Famous works</div>
+          <div class="mb-3">
+            <span class="work-pill">The Treachery of Images</span>
+            <span class="work-pill">The Son of Man</span>
+            <span class="work-pill">The Human Condition</span>
+            <span class="work-pill">Golconda</span>
+          </div>
+
+          <div class="meta-label">About</div>
+          <div class="text-muted small" style="line-height:1.5;">
+            Known for thought-provoking images that challenge perception and the relationship between words and objects.
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 artist-card">
+        <div class="ratio ratio-4x3 bg-light">
+          <img
+            src="{{ url_for('static', filename='images/artists/elene_akhvlediani.jpg') }}"
+            class="artist-img"
+            alt="Elene Akhvlediani"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.innerHTML = '<div class=&quot;d-flex h-100 align-items-center justify-content-center text-muted&quot;><div class=&quot;text-center px-3&quot;><div class=&quot;fw-semibold&quot;>Image not added yet</div><div class=&quot;small&quot;>static/images/artists/elene_akhvlediani.jpg</div></div></div>';">
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <h5 class="mb-1">Elene Akhvlediani</h5>
+            <span class="badge text-bg-dark">Georgia</span>
+          </div>
+          <div class="small text-muted mb-3">Movement: Georgian Modernism</div>
+
+          <div class="meta-label">Famous works</div>
+          <div class="mb-3">
+            <span class="work-pill">Old Tbilisi cityscapes</span>
+            <span class="work-pill">Paris / European city views</span>
+            <span class="work-pill">Georgian landscape paintings</span>
+          </div>
+
+          <div class="meta-label">About</div>
+          <div class="text-muted small" style="line-height:1.5;">
+            Best known for poetic cityscapes and landscapes capturing atmosphere, architecture, and daily life.
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 artist-card">
+        <div class="ratio ratio-4x3 bg-light">
+          <img
+            src="{{ url_for('static', filename='images/artists/salvador_dali.jpg') }}"
+            class="artist-img"
+            alt="Salvador Dalí"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.innerHTML = '<div class=&quot;d-flex h-100 align-items-center justify-content-center text-muted&quot;><div class=&quot;text-center px-3&quot;><div class=&quot;fw-semibold&quot;>Image not added yet</div><div class=&quot;small&quot;>static/images/artists/salvador_dali.jpg</div></div></div>';">
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <h5 class="mb-1">Salvador Dalí</h5>
+            <span class="badge text-bg-dark">Spain</span>
+          </div>
+          <div class="small text-muted mb-3">Movement: Surrealism</div>
+
+          <div class="meta-label">Famous works</div>
+          <div class="mb-3">
+            <span class="work-pill">The Persistence of Memory</span>
+            <span class="work-pill">Swans Reflecting Elephants</span>
+            <span class="work-pill">The Elephants</span>
+            <span class="work-pill">The Great Masturbator</span>
+          </div>
+
+          <div class="meta-label">About</div>
+          <div class="text-muted small" style="line-height:1.5;">
+            A major surrealist known for dream imagery, precise technique, and striking symbolic scenes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 artist-card">
+        <div class="ratio ratio-4x3 bg-light">
+          <img
+            src="{{ url_for('static', filename='images/artists/sandro_botticelli.jpg') }}"
+            class="artist-img"
+            alt="Sandro Botticelli"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.innerHTML = '<div class=&quot;d-flex h-100 align-items-center justify-content-center text-muted&quot;><div class=&quot;text-center px-3&quot;><div class=&quot;fw-semibold&quot;>Image not added yet</div><div class=&quot;small&quot;>static/images/artists/sandro_botticelli.jpg</div></div></div>';">
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <h5 class="mb-1">Sandro Botticelli</h5>
+            <span class="badge text-bg-dark">Italy</span>
+          </div>
+          <div class="small text-muted mb-3">Movement: Early Renaissance</div>
+
+          <div class="meta-label">Famous works</div>
+          <div class="mb-3">
+            <span class="work-pill">The Birth of Venus</span>
+            <span class="work-pill">Primavera</span>
+            <span class="work-pill">Adoration of the Magi</span>
+            <span class="work-pill">Venus and Mars</span>
+          </div>
+
+          <div class="meta-label">About</div>
+          <div class="text-muted small" style="line-height:1.5;">
+            Known for elegant figures, mythological themes, and refined linework in Renaissance Florence.
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0 artist-card">
+        <div class="ratio ratio-4x3 bg-light">
+          <img
+            src="{{ url_for('static', filename='images/artists/caravaggio.jpg') }}"
+            class="artist-img"
+            alt="Caravaggio"
+            loading="lazy"
+            onerror="this.style.display='none'; this.parentElement.innerHTML = '<div class=&quot;d-flex h-100 align-items-center justify-content-center text-muted&quot;><div class=&quot;text-center px-3&quot;><div class=&quot;fw-semibold&quot;>Image not added yet</div><div class=&quot;small&quot;>static/images/artists/caravaggio.jpg</div></div></div>';">
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <h5 class="mb-1">Caravaggio</h5>
+            <span class="badge text-bg-dark">Italy</span>
+          </div>
+          <div class="small text-muted mb-3">Movement: Baroque</div>
+
+          <div class="meta-label">Famous works</div>
+          <div class="mb-3">
+            <span class="work-pill">The Calling of Saint Matthew</span>
+            <span class="work-pill">Judith Beheading Holofernes</span>
+            <span class="work-pill">Supper at Emmaus</span>
+            <span class="work-pill">The Entombment of Christ</span>
+          </div>
+
+          <div class="meta-label">About</div>
+          <div class="text-muted small" style="line-height:1.5;">
+            Famous for dramatic light and realism (chiaroscuro/tenebrism), influencing Baroque painting across Europe.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

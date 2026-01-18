@@ -1,0 +1,382 @@
+{% extends "base.html" %}
+{% block title %}Art Movements{% endblock %}
+
+{% block content %}
+<style>
+  .mv-hero{
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(1200px 500px at 10% 0%, rgba(13,110,253,.18), transparent 60%),
+      radial-gradient(900px 400px at 90% 20%, rgba(255,193,7,.18), transparent 55%),
+      linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,0));
+  }
+  .mv-card{
+    border-radius: 1.1rem;
+    overflow: hidden;
+  }
+  .mv-cover{
+    height: 210px;
+    background: linear-gradient(135deg, rgba(0,0,0,.06), rgba(0,0,0,.02));
+    border-bottom: 1px solid rgba(0,0,0,.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0,0,0,.55);
+    font-weight: 600;
+    text-align: center;
+    padding: 1rem;
+  }
+  .mv-cover img{
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+  }
+  .mv-label{
+    font-size: .78rem;
+    color: rgba(0,0,0,.55);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: .2rem;
+  }
+  .mv-meta{
+    color: rgba(0,0,0,.75);
+  }
+  .badge-soft{
+    border: 1px solid rgba(0,0,0,.12);
+    background: rgba(0,0,0,.03);
+    color: rgba(0,0,0,.75);
+  }
+  .mv-list li{ margin-bottom: .25rem; }
+</style>
+
+<div class="container py-4">
+
+  <!-- HERO -->
+  <div class="p-4 p-md-5 mv-hero mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+      <div>
+        <h2 class="mb-1">Art Movements</h2>
+
+      </div>
+      <a class="btn btn-outline-secondary" href="{{ url_for('home') }}">Back to gallery</a>
+    </div>
+  </div>
+
+  <div class="row row-cols-1 row-cols-lg-2 g-4">
+
+    <!-- 1 Renaissance -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/renaissance.jpg') }}"
+               alt="Renaissance"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/renaissance.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Renaissance</h4>
+            <span class="badge badge-soft">c. 1400–1600</span>
+          </div>
+          <p class="mv-meta mb-3">
+            A revival of classical ideals with realism, humanism, and scientific observation. Artists focused on anatomy,
+            perspective, and balanced compositions to create believable space and lifelike figures.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Linear perspective and realistic depth</li>
+            <li>Ideal proportions, anatomy, calm harmony</li>
+            <li>Classical themes, religion, myth, portraits</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Leonardo da Vinci, Michelangelo, Raphael, Sandro Botticelli</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Baroque -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/baroque.jpg') }}"
+               alt="Baroque"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/baroque.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Baroque</h4>
+            <span class="badge badge-soft">1600–1750</span>
+          </div>
+          <p class="mv-meta mb-3">
+            Dramatic, emotional, and theatrical art with strong contrast and movement. Baroque works often feel intense,
+            like a scene frozen in the middle of action.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Strong light vs shadow (chiaroscuro/tenebrism)</li>
+            <li>Dynamic poses and dramatic storytelling</li>
+            <li>Grandeur, emotion, powerful realism</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Caravaggio, Rembrandt, Peter Paul Rubens, Gian Lorenzo Bernini</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Neoclassicism -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/neoclassicism.jpg') }}"
+               alt="Neoclassicism"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/neoclassicism.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Neoclassicism</h4>
+            <span class="badge badge-soft">c. 1760–1830</span>
+          </div>
+          <p class="mv-meta mb-3">
+            Inspired by ancient Greece and Rome, Neoclassicism emphasized order, clarity, and moral seriousness.
+            It often looks “clean” and controlled compared to Baroque drama.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Clear outlines, calm structure, balanced composition</li>
+            <li>Historical or mythological “heroic” subjects</li>
+            <li>Polished surfaces and idealized figures</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Jacques-Louis David, Jean-Auguste-Dominique Ingres, Antonio Canova</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Romanticism -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/romanticism.jpg') }}"
+               alt="Romanticism"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/romanticism.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Romanticism</h4>
+            <span class="badge badge-soft">late 1700s–mid 1800s</span>
+          </div>
+          <p class="mv-meta mb-3">
+            Focused on emotion, imagination, and the power of nature. Romantic works often feel dramatic, wild,
+            and personal, reacting against strict classical rules.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Stormy landscapes, intense moods</li>
+            <li>Drama, movement, strong color contrasts</li>
+            <li>The “sublime”: beauty mixed with fear or awe</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Eugène Delacroix, J.M.W. Turner, Francisco Goya</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Realism -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/realism.jpg') }}"
+               alt="Realism"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/realism.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Realism</h4>
+            <span class="badge badge-soft">mid-1800s</span>
+          </div>
+          <p class="mv-meta mb-3">
+            Realism showed ordinary life without idealization. Artists painted workers, everyday scenes, and social reality,
+            often with a direct, honest tone.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Everyday subjects, working people, daily life</li>
+            <li>Less myth, less drama, more “truth”</li>
+            <li>Social themes and grounded observation</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Gustave Courbet, Jean-François Millet, Honoré Daumier</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Impressionism -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/impressionism.jpg') }}"
+               alt="Impressionism"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/impressionism.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Impressionism</h4>
+            <span class="badge badge-soft">1860s–1880s</span>
+          </div>
+          <p class="mv-meta mb-3">
+            Painted the “impression” of a moment — light, atmosphere, and everyday life — using quick brushstrokes and bright color.
+            Instead of perfect detail, it captures feeling and light.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Visible brushstrokes and fresh color</li>
+            <li>Outdoor scenes, changing light, modern life</li>
+            <li>Soft edges and movement</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Claude Monet, Pierre-Auguste Renoir, Edgar Degas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 Post-Impressionism -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/post_impressionism.jpg') }}"
+               alt="Post-Impressionism"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/post_impressionism.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Post-Impressionism</h4>
+            <span class="badge badge-soft">1880s–1900s</span>
+          </div>
+          <p class="mv-meta mb-3">
+            Artists kept the color freedom of Impressionism but pushed further toward structure, symbolism, or emotional expression.
+            This movement leads directly to modern art.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Bold color and personal style</li>
+            <li>More structure or stronger emotion than Impressionism</li>
+            <li>Experiments like pointillism and symbolic themes</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Vincent van Gogh, Paul Gauguin, Paul Cézanne, Georges Seurat</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 Cubism -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/cubism.jpg') }}"
+               alt="Cubism"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/cubism.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Cubism</h4>
+            <span class="badge badge-soft">c. 1907–1919</span>
+          </div>
+          <p class="mv-meta mb-3">
+            Cubism breaks objects into geometric forms and shows multiple viewpoints at once.
+            It changed how artists think about space, form, and representation.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Fragmented shapes and overlapping planes</li>
+            <li>Multiple perspectives in one image</li>
+            <li>Collage and simplified palettes</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Pablo Picasso, Georges Braque, Juan Gris</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 Surrealism -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/surrealism.jpg') }}"
+               alt="Surrealism"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/surrealism.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Surrealism</h4>
+            <span class="badge badge-soft">1920s–1940s</span>
+          </div>
+          <p class="mv-meta mb-3">
+            Surrealism explores dreams, the subconscious, and strange symbolism. Scenes may look realistic,
+            but the logic is “dream logic” — unexpected and mysterious.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Dreamlike scenes and symbolic objects</li>
+            <li>Unexpected combinations and visual puzzles</li>
+            <li>Subconscious themes and imagination</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Salvador Dalí, René Magritte, Max Ernst, Joan Miró</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 Pop Art -->
+    <div class="col">
+      <div class="card border-0 shadow-sm mv-card h-100">
+        <div class="mv-cover">
+          <img src="{{ url_for('static', filename='images/movements/pop_art.jpg') }}"
+               alt="Pop Art"
+               onerror="this.style.display='none'; this.parentElement.innerHTML='Image coming soon<br><small>static/images/movements/pop_art.jpg</small>';">
+        </div>
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between gap-2">
+            <h4 class="mb-1">Pop Art</h4>
+            <span class="badge badge-soft">1950s–1970s</span>
+          </div>
+          <p class="mv-meta mb-3">
+            Pop Art uses images from advertising, comics, and mass media. It blurs the line between “high art” and popular culture,
+            often using bold colors, repetition, and famous icons.
+          </p>
+
+          <div class="mv-label">What to look for</div>
+          <ul class="mv-list mb-3">
+            <li>Comics, products, celebrities, advertising imagery</li>
+            <li>Bold colors, clean edges, repetition</li>
+            <li>Commentary on consumer culture and fame</li>
+          </ul>
+
+          <div class="mv-label">Famous artists</div>
+          <div>Andy Warhol, Roy Lichtenstein, Richard Hamilton</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+</div>
+{% endblock %}
